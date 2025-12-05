@@ -1,16 +1,49 @@
-# React + Vite
+# 🛒 Tienda React – Proyecto Final (Parte 3)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto forma parte del trabajo práctico dividido en tres etapas para la materia de React.  
+La **Parte 3** consiste en integrar Firebase, carrito completo, filtrado por categorías y deploy en GitHub Pages.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologías utilizadas
 
-## React Compiler
+- **React.js (Vite)**
+- **React Router DOM**
+- **Firebase Firestore**
+- **imgBB** (para almacenamiento de imágenes)
+- **CSS e Inline Styles**
+- **Git & GitHub Pages**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📦 Funcionalidades implementadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### ✔ Productos desde Firestore  
+Los productos se obtienen dinámicamente desde una colección en Firebase, evitando el uso de datos locales.
+
+### ✔ Carrito de compras completo  
+- Agregar productos  
+- Actualizar cantidades  
+- Eliminar productos  
+- Vaciar carrito  
+- Contador global  
+- Total dinámico  
+- Persistencia mientras se navega  
+
+### ✔ Filtrado por categoría  
+Rutas del tipo:
+
+
+### ✔ Checkout funcional  
+- Formulario con validación  
+- Total de compra  
+- Generación de número de orden  
+- Limpieza del carrito una vez confirmada la compra  
+
+### ✔ Imágenes externas  
+Las imágenes de los productos están alojadas en **imgBB** para evitar errores 404 y mantener URLs estables.
+
+---
+
+## 🗂 Estructura del proyecto
+
