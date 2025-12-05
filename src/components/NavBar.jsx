@@ -1,51 +1,45 @@
-// src/components/NavBar.jsx
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import CartWidget from "./CartWidget";
+import { useCart } from "../context/CartContext";
 
 function NavBar() {
+  const { getTotalItems } = useCart();
+
   return (
-    <nav style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      padding: "10px 20px",
-      backgroundColor: "#222",
-      color: "whitesmoke",
-      width: "100%",
-      boxSizing: "border-box",
-    }}>
-      <Link to="/" style={{ textDecoration: "none", color: "whitesmoke" }}>
-        <h1 style={{ margin: 0, fontSize: "1.2rem", cursor: "pointer" }}>
-          Tienda de productos
-        </h1>
+    <nav
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "10px",
+        background: "#222",
+        color: "white",
+      }}
+    >
+      <Link to="/" style={{ color: "white", textDecoration: "none" }}>
+        <h2>Tienda React</h2>
       </Link>
 
-      <ul style={{ display: "flex", listStyle: "none", gap: "20px", margin: 0, padding: 0 }}>
+      <ul style={{ display: "flex", gap: "20px", listStyle: "none" }}>
         <li>
-          <Link to="/category/smartphones" style={{ color: "whitesmoke", textDecoration: "none" }}>
+          <NavLink to="/category/smartphones" style={{ color: "white" }}>
             Smartphones
-          </Link>
+          </NavLink>
         </li>
         <li>
-          <Link to="/category/laptops" style={{ color: "whitesmoke", textDecoration: "none" }}>
+          <NavLink to="/category/laptops" style={{ color: "white" }}>
             Laptops
-          </Link>
-        </li>
-        <li>
-          <Link to="/category/fragrances" style={{ color: "whitesmoke", textDecoration: "none" }}>
-            Fragancias
-          </Link>
-        </li>
-        <li>
-          <Link to="/category/groceries" style={{ color: "whitesmoke", textDecoration: "none" }}>
-            Alimentos
-          </Link>
+          </NavLink>
         </li>
       </ul>
 
-      <CartWidget />
+      
+      <Link to="/cart" style={{ textDecoration: "none", color: "white" }}>
+        <CartWidget count={getTotalItems()} />
+      </Link>
     </nav>
   );
 }
 
 export default NavBar;
+

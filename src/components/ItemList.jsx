@@ -1,18 +1,10 @@
 import Item from "./Item";
 
-function ItemList({ items }) {
+function ItemList({ products }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        gap: "20px",
-        flexWrap: "wrap",
-        marginTop: "20px",
-      }}
-    >
-      {items.map((producto) => (
-        <Item key={producto.id} producto={producto} />
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+      {products.map(product => (
+        <Item key={product.id} product={product} />
       ))}
     </div>
   );

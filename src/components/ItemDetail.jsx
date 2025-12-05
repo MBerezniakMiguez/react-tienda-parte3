@@ -1,23 +1,19 @@
 import ItemCount from "./ItemCount";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
-function ItemDetail({ item }) {
+function ItemDetail({ product }) {
+  const { addToCart } = useContext(CartContext);
+
   return (
-    <div
-      style={{
-        border: "1px solid #ccc",
-        borderRadius: "10px",
-        padding: "20px",
-        width: "300px",
-        margin: "0 auto",
-        textAlign: "center",
-        boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-      }}
-    >
-      <h2>{item.title}</h2>
-      <p>{item.description}</p>
-      <p>Precio: ${item.price}</p>
-      <img src={item.thumbnail} alt={item.title} style={{ width: "100%", borderRadius: "5px" }} />
-      <ItemCount />
+    <div style={{ maxWidth: "500px" }}>
+      <img src={product.image} alt={product.title} style={{ width:"100%" }} />
+
+      <h2>{product.title}</h2>
+      <p>{product.description}</p>
+      <h3>${product.price}</h3>
+
+      <ItemCount stock={product.stock} onAdd={(qty) => addToCart(product, qty)} />
     </div>
   );
 }
